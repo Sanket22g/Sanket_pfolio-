@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+.git
+*.log
+abstract-liquid-effect-landing-page
+Sanket_p.code-workspace

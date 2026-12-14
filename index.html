@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060218">
+  <meta name="description" content="3D Camera Fly-Through Portfolio of Sanket Khandu Ghadge — AI/ML Engineer specializing in multi-agent LLM systems, RAG pipelines, AI observability, and GPU inference optimization.">
+  <title>Sanket Ghadge | 3D AI/ML Engineer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Fixed Fullscreen Three.js 3D Fly-Through Canvas -->
+  <canvas id="webgl-world" class="webgl-world" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Contrast Scrim & Magnetic Cursor Glow -->
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+  <div id="cursor-orb" class="cursor-orb" aria-hidden="true"></div>
+
+  <!-- Projected 3D Skill Node Labels (active in Zone 4) -->
+  <div id="skill-3d-labels" class="skill-3d-labels" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Primary Navigation HUD -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#hero" aria-label="Sanket Ghadge Home">
+        <svg class="logo-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3C9.373 3 4 8.373 4 15c0 4.627 2.62 8.64 6.456 10.635L16 14.5l5.544 11.135C25.38 23.64 28 19.627 28 15c0-6.627-5.373-12-12-12Z" fill="currentColor"/>
+        </svg>
+        <span>SANKET</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#hero" class="nav-link target-current" aria-current="true">HERO</a></li>
+          <li><a href="#about" class="nav-link">TELEMETRY</a></li>
+          <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
+          <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+          <li><a href="#apps" class="nav-link">APPS</a></li>
+          <li><a href="#skills" class="nav-link">NEURAL 3D</a></li>
+          <li><a href="#credentials" class="nav-link">CREDENTIALS</a></li>
+          <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="depth-readout" id="depth-readout" aria-hidden="true">Z: +11.8m</span>
+        <button
+          type="button"
+          id="motion-toggle"
+          class="motion-toggle"
+          aria-label="Pause 3D camera and animations"
+        >
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-toggle-label">3D LIVE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D Flight Waypoint HUD Rail -->
+  <aside class="flight-rail" aria-label="3D section flight waypoints">
+    <a href="#hero" class="rail-dot is-active" data-zone="0" aria-label="Fly to Hero Core"><span>00</span></a>
+    <a href="#about" class="rail-dot" data-zone="1" aria-label="Fly to System Telemetry"><span>01</span></a>
+    <a href="#experience" class="rail-dot" data-zone="2" aria-label="Fly to Experience"><span>02</span></a>
+    <a href="#projects" class="rail-dot" data-zone="3" aria-label="Fly to Projects"><span>03</span></a>
+    <a href="#apps" class="rail-dot" data-zone="4" aria-label="Fly to Built Apps"><span>04</span></a>
+    <a href="#skills" class="rail-dot" data-zone="5" aria-label="Fly to Neural 3D Stack"><span>05</span></a>
+    <a href="#credentials" class="rail-dot" data-zone="6" aria-label="Fly to Credentials"><span>06</span></a>
+    <a href="#contact" class="rail-dot" data-zone="7" aria-label="Fly to Contact"><span>07</span></a>
+  </aside>
+
+  <!-- Scrollable 3D Flight Storyline -->
+  <main id="main-content" tabindex="-1">
+    <!-- ZONE 0: HERO LIQUID CORE -->
+    <section id="hero" class="fly-section hero-zone" data-zone-idx="0" tabindex="-1">
+      <div class="hero-hud-card">
+        <div class="hero-badge-row">
+          <span class="hero-pill-badge">
+            <span class="status-pulse" aria-hidden="true"></span>
+            AI/ML ENGINEER &middot; B.TECH E&amp;TC &rsquo;27 &middot; NASHIK
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-bold">S A N K E T</span>
+          <span class="hero-title-light">G H A D G E</span>
+        </h1>
+
+        <p class="hero-roles">
+          AI Observability &middot; LLMs &middot; Multi-Agent Systems &middot; Inference Optimization
+        </p>
+
+        <p class="hero-summary">
+          Building production-grade multi-agent LLM architectures, Store-and-Summary RAG pipelines,
+          and single-pass Qwen2.5-0.5B decision engines &mdash; cutting CrewAI token costs by <strong>70%</strong> and
+          benchmarking <strong>48 ms</strong> FP16 GPU inference latency.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn-liquid-outline">
+            <span>ENTER 3D FLY-THROUGH</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <button type="button" id="hero-ai-btn" class="btn-liquid-ghost">ASK AI CO-PILOT</button>
+          <a href="#contact" class="btn-liquid-ghost">CONTACT</a>
+        </div>
+
+        <div class="hero-social-strip" aria-label="Developer profiles">
+          <a href="https://github.com/Sanket22g" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://linkedin.com/in/sanketghadge" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://huggingface.co/sanketskg" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://kaggle.com/sanketghadge1" target="_blank" rel="noopener noreferrer">Kaggle</a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to launch 3D fly-through">
+        <span class="scroll-cue-text">SCROLL TO FLY THROUGH 3D SPACE</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ZONE 1: SYSTEM TELEMETRY -->
+    <section id="about" class="fly-section" data-zone-idx="1" tabindex="-1">
+      <div class="section-container split-right">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">01 / TELEMETRY MONUMENT &middot; Z -24.5m</span>
+          <h2 class="section-title">PRODUCTION AI IMPACT</h2>
+          <p class="section-lead">
+            Final-year E&amp;TC student at K. K. Wagh Institute of Engineering Education &amp; Research,
+            engineering observable, reproducible, and cost-efficient AI systems.
+          </p>
+        </div>
+        <div id="metrics-grid" class="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 2: EXPERIENCE TUNNEL -->
+    <section id="experience" class="fly-section" data-zone-idx="2" tabindex="-1">
+      <div class="section-container split-left">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">02 / HELICAL CONDUIT &middot; Z -48.0m</span>
+          <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
+          <p class="section-lead">
+            Structured LLM evaluation rubrics, failure-pattern diagnostics, and multi-class Computer Vision pipelines.
+          </p>
+        </div>
+        <div id="timeline-list" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 3: SELECTED AI/ML PROJECTS -->
+    <section id="projects" class="fly-section" data-zone-idx="3" tabindex="-1">
+      <div class="section-container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">03 / 3D MONOLITH ARC &middot; Z -71.0m</span>
+          <h2 class="section-title">SELECTED AI/ML PROJECTS</h2>
+          <p class="section-lead">
+            Hover a card to spotlight its 3D core in space, or open the interactive architecture breakdown.
+          </p>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 4: BUILT APPS 3D LOGO FLY-BY CORRIDOR -->
+    <section id="apps" class="fly-section apps-corridor" data-zone-idx="4" tabindex="-1">
+      <div class="section-container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">04 / SHIPPED APPS FLY-BY &middot; Z -90m TO -116m</span>
+          <h2 class="section-title">BUILT APPS &amp; HARDWARE AI</h2>
+          <p class="section-lead">
+            Fly past each floating 3D app logo and banner in space, or open its full product showcase.
+          </p>
+        </div>
+        <div id="apps-showcase" class="apps-showcase"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 5: 3D NEURAL SKILL CONSTELLATION -->
+    <section id="skills" class="fly-section" data-zone-idx="5" tabindex="-1">
+      <div class="section-container skills-zone-layout">
+        <div class="skills-left-hud gs-reveal">
+          <span class="section-eyebrow">05 / NEURAL CONSTELLATION &middot; Z -138.0m</span>
+          <h2 class="section-title">TECHNICAL STACK</h2>
+          <p class="section-lead">
+            Filter domains below to illuminate matching nodes inside the live 3D synaptic sphere.
+          </p>
+          <div class="constellation-toolbar" role="group" aria-label="Filter 3D skill sphere">
+            <button type="button" class="filter-chip is-active" data-skill-filter="all">All</button>
+            <button type="button" class="filter-chip" data-skill-filter="llm">LLM &amp; Agents</button>
+            <button type="button" class="filter-chip" data-skill-filter="ml">ML / DL</button>
+            <button type="button" class="filter-chip" data-skill-filter="mlops">MLOps &amp; Cloud</button>
+            <button type="button" class="filter-chip" data-skill-filter="obs">Observability &amp; DB</button>
+          </div>
+          <div id="skills-matrix" class="skills-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE 6: CREDENTIALS PORTAL -->
+    <section id="credentials" class="fly-section" data-zone-idx="6" tabindex="-1">
+      <div class="section-container">
+        <div class="section-header gs-reveal">
+          <span class="section-eyebrow">06 / PORTAL ARCHES &middot; Z -161.0m</span>
+          <h2 class="section-title">EDUCATION, ACHIEVEMENTS &amp; CERTIFICATIONS</h2>
+        </div>
+        <div id="credentials-grid" class="credentials-grid"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 7: CONTACT SINGULARITY -->
+    <section id="contact" class="fly-section contact-zone" data-zone-idx="7" tabindex="-1">
+      <div class="section-container">
+        <div class="contact-card glass-panel gs-reveal">
+          <span class="section-eyebrow">07 / SINGULARITY CORE &middot; Z -182.0m</span>
+          <h2 class="contact-title">LET&rsquo;S BUILD PRODUCTION AI</h2>
+          <p class="contact-lead">
+            Seeking AI/ML Engineering or MLOps roles to ship production-grade multi-agent and low-latency systems.
+          </p>
+
+          <div class="contact-details-grid">
+            <div class="contact-item">
+              <span class="contact-label">EMAIL</span>
+              <div class="contact-value-row">
+                <a href="mailto:sanketghadge122@gmail.com" class="contact-link">sanketghadge122@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="sanketghadge122@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">PHONE</span>
+              <div class="contact-value-row">
+                <a href="tel:+918007309327" class="contact-link">+91 8007309327</a>
+                <button type="button" class="copy-btn" data-copy="+91 8007309327" aria-label="Copy phone number">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">LOCATION</span>
+              <span class="contact-static">Nashik, Maharashtra, India</span>
+            </div>
+          </div>
+
+          <div class="contact-links-bar">
+            <a href="https://linkedin.com/in/sanketghadge" target="_blank" rel="noopener noreferrer" class="btn-liquid-outline">LinkedIn</a>
+            <a href="https://github.com/Sanket22g" target="_blank" rel="noopener noreferrer" class="btn-liquid-outline">GitHub</a>
+            <a href="https://huggingface.co/sanketskg" target="_blank" rel="noopener noreferrer" class="btn-liquid-outline">Hugging Face</a>
+            <a href="https://kaggle.com/sanketghadge1" target="_blank" rel="noopener noreferrer" class="btn-liquid-outline">Kaggle</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sanket Khandu Ghadge &middot; AI/ML Engineer</p>
+      <p class="footer-note">Built with Three.js Bloom Post-Processing, GSAP ScrollTrigger &amp; Lenis</p>
+    </div>
+  </footer>
+
+  <!-- Floating Circular Scroll Progress Dial -->
+  <button type="button" id="scroll-dial" class="scroll-dial" aria-label="Flight progress, click to return to Hero">
+    <span class="scroll-dial-orbit" aria-hidden="true"></span>
+    <svg class="scroll-dial-svg" viewBox="0 0 60 60" aria-hidden="true">
+      <defs>
+        <linearGradient id="dial-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#e838ff"/>
+        </linearGradient>
+      </defs>
+      <circle class="dial-track" cx="30" cy="30" r="24"></circle>
+      <circle class="dial-fill" id="scroll-dial-fill" cx="30" cy="30" r="24"></circle>
+    </svg>
+    <span class="scroll-dial-text" id="scroll-dial-text">0%</span>
+  </button>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span id="dialog-eyebrow" class="section-eyebrow">SYSTEM ARCHITECTURE</span>
+          <h2 id="dialog-title" class="dialog-title">Project Architecture</h2>
+        </div>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Close architecture modal">&times;</button>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- Floating 3D AI Orb Companion Launcher -->
+  <button type="button" id="ai-launcher" class="ai-launcher" aria-label="Open SANKET.AI 3D Co-Pilot">
+    <span class="orb-glow-floor" aria-hidden="true"></span>
+    <canvas id="orb-canvas" class="orb-canvas" width="92" height="92" aria-hidden="true"></canvas>
+    <span class="orb-tag">SANKET.AI</span>
+  </button>
+
+  <!-- Glassmorphic 3D AI Co-Pilot Drawer -->
+  <aside id="ai-drawer" class="ai-drawer" aria-label="Sanket AI Co-Pilot" hidden>
+    <div class="ai-drawer-header">
+      <div>
+        <h2 class="ai-drawer-title">SANKET.AI CO-PILOT</h2>
+      </div>
+      <button type="button" id="ai-close" class="dialog-close" aria-label="Close AI Co-Pilot">&times;</button>
+    </div>
+
+    <div class="ai-quick-prompts" aria-label="Suggested AI questions">
+      <button type="button" class="ai-chip" data-ai-prompt="Explain VentureIQ and how it cut tokens by 70%, then fly me there.">VentureIQ 70% RAG</button>
+      <button type="button" class="ai-chip" data-ai-prompt="Tell me about his Qwen2.5-0.5B Decision Model with 48 ms GPU latency.">Qwen2.5 48ms Engine</button>
+      <button type="button" class="ai-chip" data-ai-prompt="Fly to his 3D skills and summarize his LLM & MLOps stack.">Fly to 3D Stack</button>
+      <button type="button" class="ai-chip" data-ai-prompt="Why should a team hire Sanket for an AI/ML Engineer role?">Why hire Sanket?</button>
+    </div>
+
+    <div id="ai-messages" class="ai-messages" aria-live="polite">
+      <div class="ai-msg ai-msg-assistant">
+        <div class="ai-msg-body">
+          Ask me anything about <strong>Sanket Ghadge&rsquo;s</strong> multi-agent systems, QLoRA optimization, MLOps pipelines, or ask me to fly the 3D camera to any section.
+        </div>
+      </div>
+    </div>
+
+    <form id="ai-form" class="ai-form">
+      <label for="ai-input" class="visually-hidden">Ask SANKET.AI a question</label>
+      <input
+        id="ai-input"
+        type="text"
+        class="ai-input"
+        placeholder="Ask about VentureIQ, QLoRA, skills, or fly to..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="ai-send" class="ai-send-btn">Send</button>
+    </form>
+  </aside>
+</body>
+</html>
